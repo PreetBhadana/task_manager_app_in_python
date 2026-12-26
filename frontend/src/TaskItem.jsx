@@ -15,6 +15,11 @@ function TaskItem({ title, priority, onDelete, done=false, toggleDone, updateTit
     updateTitle(newTitle)
   }
 
+  const cancelEditing = () => {
+    setNewTitle(title)
+    setEditing(false)
+  }
+
   return (
     <li>
       {editing ?
@@ -25,7 +30,7 @@ function TaskItem({ title, priority, onDelete, done=false, toggleDone, updateTit
             placeholder="New title"
           />
           <button onClick={saveTitle}>save</button>
-          <button onClick={() => setEditing(false)}>cancel</button>
+          <button onClick={cancelEditing}>cancel</button>
         </>
         :
         title
