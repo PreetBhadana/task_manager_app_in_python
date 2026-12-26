@@ -4,7 +4,13 @@ function TaskItem({ title, priority, onDelete, done=false, toggleDone, updateTit
   const [editing, setEditing] = useState(false)
   const [newTitle, setNewTitle] = useState(title)
 
+  const startEditing = () => {
+    setNewTitle(title)
+    setEditing(true)
+  }
+
   const saveTitle = () => {
+    if (newTitle.trim() === "") return
     setEditing(false)
     updateTitle(newTitle)
   }
